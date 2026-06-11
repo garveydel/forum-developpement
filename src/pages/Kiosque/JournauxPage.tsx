@@ -77,6 +77,7 @@ export default function JournauxPage() {
                 bgcolor: "#e40813",
                 color: "#fff",
                 fontWeight: 700,
+                borderRadius: 0.5,
               }}
             />
 
@@ -161,6 +162,7 @@ export default function JournauxPage() {
                     sx={{
                       width: "fit-content",
                       mb: 2,
+                      borderRadius: 0.5,
                     }}
                   />
 
@@ -205,6 +207,9 @@ export default function JournauxPage() {
                     <Button
                       startIcon={<VisibilityOutlinedIcon />}
                       variant="outlined"
+                      sx={{
+                        borderRadius: 0.5,
+                      }}
                     >
                       Aperçu
                     </Button>
@@ -217,6 +222,7 @@ export default function JournauxPage() {
                         "&:hover": {
                           bgcolor: "#c60610",
                         },
+                        borderRadius: 0.5,
                       }}
                     >
                       Acheter maintenant
@@ -262,6 +268,7 @@ export default function JournauxPage() {
                     transform: "translateY(-6px)",
                     boxShadow: "0 10px 25px rgba(0,0,0,.08)",
                   },
+                  borderRadius: "0, 0.5",
                 }}
               >
                 <CardMedia
@@ -315,6 +322,7 @@ export default function JournauxPage() {
                       fullWidth
                       variant="outlined"
                       startIcon={<VisibilityOutlinedIcon />}
+                      sx={{ borderRadius: 0.5 }}
                     >
                       Aperçu
                     </Button>
@@ -328,6 +336,7 @@ export default function JournauxPage() {
                         "&:hover": {
                           bgcolor: "#c60610",
                         },
+                        borderRadius: 0.5,
                       }}
                     >
                       Acheter
@@ -386,6 +395,7 @@ export default function JournauxPage() {
               startIcon={<DownloadOutlinedIcon />}
               sx={{
                 bgcolor: "#e40813",
+                borderRadius: 0.5,
               }}
             >
               S'abonner maintenant
