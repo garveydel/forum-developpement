@@ -101,6 +101,7 @@ export default function CategorySection() {
                   color: "#fff",
                   fontWeight: 600,
                   cursor: "pointer",
+                  borderRadius: 0.5,
                 }}
               />
             </Stack>
@@ -115,7 +116,7 @@ export default function CategorySection() {
                     display: "flex",
                     gap: 2,
                     p: 1.5,
-                    borderRadius: 2,
+                    borderRadius: 0,
                     border: "1px solid rgba(0,0,0,0.08)",
                     cursor: "pointer",
                     transition: "0.2s",
@@ -132,7 +133,7 @@ export default function CategorySection() {
                     sx={{
                       width: 120,
                       height: 80,
-                      borderRadius: 1.5,
+                      borderRadius: 0,
                       objectFit: "cover",
                     }}
                   />

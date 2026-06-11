@@ -87,7 +87,7 @@ export default function TrendingSection() {
                   width: { xs: "100%", md: 240 },
                   height: 160,
                   objectFit: "cover",
-                  borderRadius: 2,
+                  borderRadius: 0,
                 }}
               />
 

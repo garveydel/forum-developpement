@@ -40,7 +40,7 @@ export default function Footer() {
                 justifyContent: "center",
                 backgroundColor: "#fff",
                 padding: "10px 16px",
-                borderRadius: 1,
+                borderRadius: 0.5,
                 width: "fit-content",
                 border: "1px solid rgba(255,255,255,0.1)",
                 boxShadow: "0 2px 10px rgba(0,0,0,0.15)",
@@ -88,21 +88,25 @@ export default function Footer() {
             <Typography sx={{ fontWeight: 800, mb: 2 }}>Catégories</Typography>
 
             <Stack spacing={1}>
-              {["Politique", "Économie", "Technologie", "Afrique", "Monde"].map(
-                (item) => (
-                  <Link
-                    key={item}
-                    underline="none"
-                    sx={{
-                      color: "#bbb",
-                      cursor: "pointer",
-                      "&:hover": { color: "#e40813" },
-                    }}
-                  >
-                    {item}
-                  </Link>
-                ),
-              )}
+              {[
+                "Actualités",
+                "Initiatives",
+                "Entrepreneuriat",
+                "Innovation",
+                "Développement Local",
+              ].map((item) => (
+                <Link
+                  key={item}
+                  underline="none"
+                  sx={{
+                    color: "#bbb",
+                    cursor: "pointer",
+                    "&:hover": { color: "#e40813" },
+                  }}
+                >
+                  {item}
+                </Link>
+              ))}
             </Stack>
           </Box>
 
@@ -113,21 +117,25 @@ export default function Footer() {
             </Typography>
 
             <Stack spacing={1}>
-              {["À propos", "Contact", "Mentions légales", "Publicité"].map(
-                (item) => (
-                  <Link
-                    key={item}
-                    underline="none"
-                    sx={{
-                      color: "#bbb",
-                      cursor: "pointer",
-                      "&:hover": { color: "#e40813" },
-                    }}
-                  >
-                    {item}
-                  </Link>
-                ),
-              )}
+              {[
+                "À propos",
+                "Contact",
+                "Notre mission",
+                "Notre équipe",
+                "Nos partenaires",
+              ].map((item) => (
+                <Link
+                  key={item}
+                  underline="none"
+                  sx={{
+                    color: "#bbb",
+                    cursor: "pointer",
+                    "&:hover": { color: "#e40813" },
+                  }}
+                >
+                  {item}
+                </Link>
+              ))}
             </Stack>
           </Box>
 
@@ -143,11 +151,26 @@ export default function Footer() {
               <TextField
                 placeholder="Votre email"
                 size="small"
+                fullWidth
                 sx={{
-                  input: { color: "#fff" },
+                  input: {
+                    color: "#fff",
+                  },
+
                   "& .MuiOutlinedInput-root": {
-                    "& fieldset": { borderColor: "#333" },
-                    "&:hover fieldset": { borderColor: "#555" },
+                    borderRadius: 0.5,
+
+                    "& fieldset": {
+                      borderColor: "#333",
+                    },
+
+                    "&:hover fieldset": {
+                      borderColor: "#555",
+                    },
+
+                    "&.Mui-focused fieldset": {
+                      borderColor: "#e40813",
+                    },
                   },
                 }}
               />
@@ -155,6 +178,7 @@ export default function Footer() {
               <Button
                 variant="contained"
                 sx={{
+                  borderRadius: 0.5,
                   background: "#e40813",
                   fontWeight: 700,
                   "&:hover": { background: "#c60610" },

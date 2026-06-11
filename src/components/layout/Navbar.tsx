@@ -25,20 +25,45 @@ import MenuBookIcon from "@mui/icons-material/MenuBook";
 
 import { useState } from "react";
 import logo from "../../assets/images/logo.png";
+import { useNavigate } from "react-router-dom";
 
 const navLinks = [
-  "Politique",
-  "Économie",
-  "Grand angle",
-  "Classements",
+  "Actualités",
+  "Initiatives",
+  "Entrepreneuriat",
+  "Innovation",
+  "Développement Local",
   "Formation",
-  "International",
+  "Portraits",
+  "Grand Angle",
   "Opinion",
+  "Le Kiosque",
+];
+
+const infoLinks = [
+  "À propos de nous",
+  "Notre mission",
+  "Notre équipe",
+  "Nos activités",
+  "Nos partenaires",
+];
+
+const menuSections = [
+  {
+    title: "Navigation",
+    items: navLinks,
+  },
+  {
+    title: "Institutionnel",
+    items: infoLinks,
+  },
 ];
 
 export default function Navbar() {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [search, setSearch] = useState("");
+
+  const navigate = useNavigate();
 
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("md"));
@@ -93,7 +118,7 @@ export default function Navbar() {
                   alignItems: "center",
                   px: 2,
                   py: 0.5,
-                  borderRadius: "999px",
+                  borderRadius: 0.5,
                   border: "1px solid rgba(0,0,0,.1)",
                   width: 260,
                 }}
@@ -119,6 +144,7 @@ export default function Navbar() {
             }}
           >
             <Box
+              onClick={() => navigate("/")}
               component="img"
               src={logo}
               alt="Logo"
@@ -126,6 +152,7 @@ export default function Navbar() {
                 height: isMobile ? 32 : 45,
                 width: "auto",
                 objectFit: "contain",
+                cursor: "pointer",
               }}
             />
           </Box>
@@ -134,10 +161,11 @@ export default function Navbar() {
           <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
             {!isMobile && (
               <Button
+                onClick={() => navigate("/kiosque")}
                 startIcon={<MenuBookIcon />}
                 sx={{ color: "#111", fontWeight: 600 }}
               >
-                Magazine
+                Le Kiosque
               </Button>
             )}
 
@@ -153,9 +181,11 @@ export default function Navbar() {
             <Button
               variant="contained"
               size={isMobile ? "small" : "medium"}
+              onClick={() => navigate(isMobile ? "/kiosque" : "/subscribe")}
+              startIcon={isMobile ? <MenuBookIcon /> : undefined}
               sx={{
                 background: "#e40813",
-                borderRadius: "999px",
+                borderRadius: 0.5,
                 px: isMobile ? 2 : 3,
                 py: 1,
                 fontWeight: 700,
@@ -167,7 +197,7 @@ export default function Navbar() {
                 },
               }}
             >
-              S'abonner
+              {isMobile ? "Le Kiosque" : "S'abonner"}
             </Button>
           </Stack>
         </Toolbar>
@@ -269,7 +299,7 @@ export default function Navbar() {
                 px: 2,
                 py: 1,
                 mb: 3,
-                borderRadius: "999px",
+                borderRadius: 0.5,
                 border: "1px solid rgba(0,0,0,.1)",
               }}
             >
@@ -285,19 +315,37 @@ export default function Navbar() {
           )}
 
           {/* Liste */}
-          <List>
-            {navLinks.map((item) => (
-              <ListItemButton
-                key={item}
+          {menuSections.map((section) => (
+            <Box key={section.title} sx={{ mb: 3 }}>
+              <Typography
                 sx={{
-                  borderBottom: "1px solid rgba(0,0,0,.06)",
-                  py: 1.5,
+                  fontSize: ".85rem",
+                  fontWeight: 700,
+                  color: "#e40813",
+                  mb: 1,
+                  textTransform: "uppercase",
+                  letterSpacing: 0.5,
                 }}
               >
-                {item}
-              </ListItemButton>
-            ))}
-          </List>
+                {section.title}
+              </Typography>
+
+              <List disablePadding>
+                {section.items.map((item) => (
+                  <ListItemButton
+                    key={item}
+                    sx={{
+                      borderBottom: "1px solid rgba(0,0,0,.06)",
+                      py: 1.5,
+                    }}
+                    onClick={() => setDrawerOpen(false)}
+                  >
+                    {item}
+                  </ListItemButton>
+                ))}
+              </List>
+            </Box>
+          ))}
         </Box>
       </Drawer>
     </AppBar>

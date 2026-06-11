@@ -61,7 +61,7 @@ export default function FeaturedArticles() {
               sx={{
                 position: "relative",
                 height: 220,
-                borderRadius: 2,
+                borderRadius: 0,
                 overflow: "hidden",
                 cursor: "pointer",
                 transition: "0.3s",

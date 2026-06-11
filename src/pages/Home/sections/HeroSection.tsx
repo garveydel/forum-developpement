@@ -18,33 +18,31 @@ type Article = {
 
 const mainArticle: Article = {
   id: 1,
-  title:
-    "On est en sursis : dans l’est de la RDC, Uvira attend encore la paix promise",
+  title: `De chargeur de sable à champion du monde :
+      l'incroyable parcours d'un jeune Africain devenu une référence mondiale`,
   image: "https://images.unsplash.com/photo-1524492412937-b28074a5d7da",
   category: "À la Une",
-  excerpt:
-    "Six mois après l’accord de Washington, la région reste instable malgré les promesses de paix.",
+  // excerpt:
+  //   "Six mois après l’accord de Washington, la région reste instable malgré les promesses de paix.",
 };
 
 const sideArticles: Article[] = [
   {
     id: 2,
-    title:
-      "Sahara occidental : la mort du fils de Mohamed Abdelaziz relance les tensions",
+    title: "Une startup camerounaise révolutionne le recyclage plastique",
     image:
       "https://images.pexels.com/photos/21014/pexels-photo.jpg?auto=compress&cs=tinysrgb&w=1200",
   },
   {
     id: 3,
     title:
-      "Le Sénégal politique : Ousmane Sonko renforce sa position dans le paysage national",
+      "Le Sénégal politique : Des jeunes créent une plateforme numérique pour les agriculteurs",
     image:
       "https://images.pexels.com/photos/1181406/pexels-photo-1181406.jpeg?auto=compress&cs=tinysrgb&w=1200",
   },
   {
     id: 4,
-    title:
-      "Cour constitutionnelle marocaine : quels changements après la nouvelle réforme ?",
+    title: "L'énergie solaire transforme un village isolé",
     image:
       "https://images.pexels.com/photos/4386370/pexels-photo-4386370.jpeg?auto=compress&cs=tinysrgb&w=1200",
   },
@@ -53,6 +51,35 @@ const sideArticles: Article[] = [
 export default function HeroSection() {
   return (
     <Container maxWidth="xl" sx={{ mt: 4 }}>
+      <Box
+        sx={{
+          bgcolor: "#f7f7f7",
+          borderLeft: "4px solid #e40813",
+          p: 2,
+          mb: 3,
+        }}
+      >
+        <Typography
+          sx={{
+            fontWeight: 700,
+            fontSize: ".9rem",
+            color: "#e40813",
+          }}
+        >
+          LE JOURNALISME DE SOLUTIONS
+        </Typography>
+
+        <Typography
+          sx={{
+            mt: 1,
+            color: "#444",
+            lineHeight: 1.6,
+          }}
+        >
+          Le média qui valorise les initiatives, les innovations et les
+          réussites qui transforment l'Afrique.
+        </Typography>
+      </Box>
       <Grid container spacing={4}>
         {/* 🟡 MAIN ARTICLE */}
         <Grid size={{ xs: 12, md: 6 }}>
@@ -61,7 +88,7 @@ export default function HeroSection() {
             sx={{
               position: "relative",
               height: { xs: 320, md: 540 },
-              borderRadius: 2,
+              borderRadius: 0,
               overflow: "hidden",
               cursor: "pointer",
             }}
@@ -141,7 +168,7 @@ export default function HeroSection() {
                 elevation={0}
                 sx={{
                   height: 180,
-                  borderRadius: 2,
+                  borderRadius: 0,
                   overflow: "hidden",
                   position: "relative",
                   cursor: "pointer",
@@ -192,7 +219,7 @@ export default function HeroSection() {
             elevation={0}
             sx={{
               p: 3,
-              borderRadius: 2,
+              borderRadius: 0,
               border: "1px solid rgba(0,0,0,0.08)",
               height: "100%",
             }}
@@ -205,7 +232,7 @@ export default function HeroSection() {
                 letterSpacing: 0.5,
               }}
             >
-              🔥 TENDANCES
+              💡 INITIATIVES À SUIVRE
             </Typography>
 
             <Stack spacing={2.5}>
